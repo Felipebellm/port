@@ -179,7 +179,7 @@
           "Self-learning categorization: a 21-category keyword-matching engine backed by a per-user \"learned icon\" table that remembers corrections and tracks usage"
         ],
         "pills": ["Laravel 11", "PHP 8.2", "Laravel Sanctum", "MySQL 8", "React 18", "Vite", "React Router", "Axios", "Docker", "Nginx", "GitHub Actions", "PWA (Workbox)"],
-        "link": { "label": "Try the live demo", "href": "https://bpagenda.bell.vps-kinghost.net" }
+        "link": { "label": "Try the live demo", "href": "https://bpagenda.felipebell.com" }
       },
       {
         "variant": "simple",
@@ -216,7 +216,7 @@
           "Unit-tested music-theory core — pitch detection and scale/transposition isolated into pure modules with ~390 lines of Vitest coverage, decoupled from the Web Audio/DOM layer"
         ],
         "pills": ["Laravel 12", "PHP 8.2", "React 18", "Vite", "Laravel Sanctum", "MySQL", "Redis", "Docker", "GitHub Actions", "OAuth2 + PKCE", "Web Audio API", "Vitest"],
-        "link": { "label": "Visit bhelper.bell.vps-kinghost.net", "href": "https://bhelper.bell.vps-kinghost.net/" }
+        "link": { "label": "Visit bhelper.felipebell.com", "href": "https://bhelper.felipebell.com/" }
       },
       {
         "variant": "simple",

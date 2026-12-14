@@ -179,7 +179,7 @@
           "Categorização que aprende com o uso: correspondência por palavras-chave em 21 categorias, apoiada por uma tabela de ícones aprendidos por usuário, que memoriza correções e registra a frequência de uso"
         ],
         "pills": ["Laravel 11", "PHP 8.2", "Laravel Sanctum", "MySQL 8", "React 18", "Vite", "React Router", "Axios", "Docker", "Nginx", "GitHub Actions", "PWA (Workbox)"],
-        "link": { "label": "Testar a demo online", "href": "https://bpagenda.bell.vps-kinghost.net" }
+        "link": { "label": "Testar a demo online", "href": "https://bpagenda.felipebell.com" }
       },
       {
         "variant": "simple",
@@ -216,7 +216,7 @@
           "Núcleo de teoria musical com testes — detecção de pitch e escalas/transposição isolados em módulos puros, com cerca de 390 linhas de testes em Vitest, desacoplados da camada Web Audio/DOM"
         ],
         "pills": ["Laravel 12", "PHP 8.2", "React 18", "Vite", "Laravel Sanctum", "MySQL", "Redis", "Docker", "GitHub Actions", "OAuth2 + PKCE", "Web Audio API", "Vitest"],
-        "link": { "label": "Acessar bhelper.bell.vps-kinghost.net", "href": "https://bhelper.bell.vps-kinghost.net/" }
+        "link": { "label": "Acessar bhelper.felipebell.com", "href": "https://bhelper.felipebell.com/" }
       },
       {
         "variant": "simple",
