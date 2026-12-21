@@ -147,64 +147,69 @@
         "variant": "simple",
         "kind": "Aplicativo web",
         "images": [
-          { "src": "/images/projects/BPAgenda.png", "alt": "Dashboard do BPAgenda com os módulos do app e o resumo de despesas do mês" },
-          { "src": "/images/projects/BPAgenda_Kanban.png", "alt": "Quadro Kanban do BPAgenda com colunas de tarefas e permissões" },
-          { "src": "/images/projects/BPAgenda_pomodoro.png", "alt": "Timer Super Pomodoro do BPAgenda com presets e rotinas" },
-          { "src": "/images/projects/BPAgenda_praticSession.png", "alt": "Sessões de prática do BPAgenda para rotinas de estudo e exercício" },
-          { "src": "/images/projects/BPAgenda_despesas.png", "alt": "Lista de despesas compartilhadas do BPAgenda com saldos e acertos" }
+          { "src": "/images/projects/BPAgenda_dashboard.png", "alt": "Tela inicial do BPAgenda com os eventos do dia, tarefas com prazo e lembretes" },
+          { "src": "/images/projects/BPAgenda_contas.png", "alt": "Despesas compartilhadas do BPAgenda com o saldo de cada amigo e a lista mês a mês" },
+          { "src": "/images/projects/BPAgenda_analise.png", "alt": "Análise de gastos do BPAgenda com gráfico mês a mês e orçamentos mensais" },
+          { "src": "/images/projects/BPAgenda_projetos.png", "alt": "Página de projeto do BPAgenda com status, datas, progresso e lista de tarefas" },
+          { "src": "/images/projects/BPAgenda_pomodoro.png", "alt": "Timer Super Pomodoro do BPAgenda com predefinições e rotinas personalizadas" },
+          { "src": "/images/projects/BPAgenda_pratica.png", "alt": "Sessões de prática do BPAgenda divididas em segmentos cronometrados" }
         ],
         "title": "BPAgenda — Despesas Compartilhadas & Organizador Pessoal",
-        "description": "Um app para dividir despesas com amigos e família que virou um organizador pessoal: quadros de tarefas, timer de foco, rotinas de prática e agenda. Uso todos os dias com as pessoas ao meu redor.",
+        "description": "Um app para dividir despesas com amigos e família que virou um organizador pessoal: projetos e documentos, agenda, lembretes, timer de foco e rotinas de prática. Uso todos os dias com as pessoas ao meu redor.",
         "story": {
           "problem": "Eu dividia contas com amigos no Splitwise e a versão gratuita ficou pequena. Eu também precisava de coisas que ele não fazia bem: compras parceladas, contas que se repetem todo mês e um total claro de cada mês.",
-          "solution": "Então construí o meu. Você lança uma despesa, escolhe como dividir, e o app mantém um saldo atualizado com cada amigo. Depois juntei as outras ferramentas que eu usava espalhadas: quadros de tarefas compartilhados, um timer Pomodoro, rotinas de prática cronometradas e uma agenda que liga tudo.",
+          "solution": "Então construí o meu. Você lança uma despesa, escolhe como dividir, e o app mantém um saldo atualizado com cada amigo. Depois juntei as outras ferramentas que eu usava espalhadas: um espaço compartilhado para projetos e documentos, uma agenda sincronizada com o Google e o Outlook, listas de lembretes, um timer de foco e rotinas de prática cronometradas. Ele também se conecta ao Claude, um assistente de IA, que lê e atualiza meus projetos, agenda e lembretes quando eu peço.",
           "result": "Está em uso diário, funciona em português e inglês e pode ser instalado no celular como um aplicativo comum."
         },
         "bullets": [
           "Divida qualquer despesa em partes iguais, toda para uma pessoa ou em valores personalizados",
           "Compras parceladas e contas mensais são lançadas automaticamente",
           "Um saldo atualizado com cada amigo, que continua certo mesmo depois de editar ou apagar uma despesa",
-          "Quadros de tarefas compartilhados em que você decide quem pode ver e quem pode editar",
-          "Um timer de foco com ciclos de trabalho e pausa prontos ou personalizados",
-          "Rotinas de prática divididas em blocos cronometrados, como uma hora de guitarra dividida em escalas, harmonia e improvisação",
-          "Aprende suas categorias: corrija uma despesa uma vez e ele lembra na próxima"
+          "Gráficos de gastos e orçamentos mensais que avisam aos 80% e de novo quando você passa do limite",
+          "Projetos, documentos e notas em um só espaço compartilhado, com tarefas, comentários e histórico de versões",
+          "Uma agenda que sincroniza nos dois sentidos com o Google Agenda e o Outlook",
+          "Listas de lembretes (compras, limpeza, tarefas da rua) que avisam nos dias que você escolher",
+          "Um timer de foco e rotinas de prática divididas em blocos cronometrados, como uma hora de guitarra dividida em escalas, harmonia e improvisação"
         ],
-        "badges": ["Em uso diário", "Português & inglês", "Instala no celular", "Feito sozinho"],
+        "badges": ["Em uso diário", "Português & inglês", "Instala no celular", "Funciona com o Claude", "Feito sozinho"],
         "tech": [
           "Cálculo automático de saldos que combina quatro agregações (dívidas nos dois sentidos + acertos) em um saldo por amigo gerado a cada leitura — nada em cache ou desnormalizado, então os totais continuam corretos após edições ou exclusões",
           "Divisão em três modos (igual / valor total / personalizada) com parcelamento em vários meses e despesas recorrentes, tudo em transações atômicas, além de uma validação que checa amizade, conflitos entre pagador/participantes e impede que a soma da divisão ultrapasse o valor total",
-          "Sistema próprio de permissões em 4 níveis (owner/full/read-write/read) protegendo todas as operações de escrita do kanban na camada de controller, sobre autenticação por token SPA do Laravel Sanctum",
-          "Listas colaborativas com log de atividades append-only que reconstrói cada adição/remoção/marcação comparando os arrays de itens a cada salvamento",
-          "CI/CD em servidor próprio — GitHub Actions faz deploy em um VPS com Docker/Nginx/MySQL a cada push na main; o frontend é entregue como PWA instalável, com service worker Workbox para cache de API com suporte offline",
-          "Categorização que aprende com o uso: correspondência por palavras-chave em 21 categorias, apoiada por uma tabela de ícones aprendidos por usuário, que memoriza correções e registra a frequência de uso"
+          "Projetos & Docs: um workspace no estilo Notion sobre uma única árvore de páginas (projetos com campos e tarefas, wiki de documentos aninhados, quadros de notas, bancos de dados inline, embeds, comentários e histórico de versões)",
+          "Servidor MCP (laravel/mcp) que expõe workspace, agenda e lembretes ao Claude via OAuth ou tokens pessoais, com escopos de leitura/escrita por área; ferramentas que o token não pode ler nem chegam a ser registradas",
+          "Sincronização de agenda nos dois sentidos com Google Calendar API v3 e Microsoft Graph via OAuth 2.0, uma classe por provedor; mudanças detectadas por hash do conteúdo, não por timestamp, para não perder edições no mesmo segundo nem reenviar convites de reuniões importadas",
+          "Notificações por horário (prazos de tarefas, início de eventos, listas recorrentes, alertas de orçamento) geradas na leitura com deduplicação por dia, entregues no app e por Web Push",
+          "Corretor ortográfico com LanguageTool auto-hospedado (pt-BR + en-US) em todas as caixas de texto, também distribuído como extensão de navegador feita a partir do mesmo código",
+          "CI/CD em servidor próprio — GitHub Actions faz deploy em um VPS com Docker/Nginx/MySQL a cada push na main; o frontend é entregue como PWA instalável"
         ],
-        "pills": ["Laravel 11", "PHP 8.2", "Laravel Sanctum", "MySQL 8", "React 18", "Vite", "React Router", "Axios", "Docker", "Nginx", "GitHub Actions", "PWA (Workbox)"],
-        "link": { "label": "Testar a demo online", "href": "https://bpagenda.bell.vps-kinghost.net" }
+        "pills": ["Laravel 11", "PHP 8.2", "Laravel Sanctum", "MySQL 8", "React 18", "Vite", "MCP", "OAuth 2.0", "Google Calendar API", "Microsoft Graph", "Web Push", "LanguageTool", "Docker", "GitHub Actions", "PWA"],
+        "link": { "label": "Testar a demo online", "href": "https://bpagenda.felipebell.com" }
       },
       {
         "variant": "simple",
         "kind": "Aplicativo web",
         "images": [
-          { "src": "/images/projects/BHelper_mainPage.png", "alt": "Dashboard do BHelper listando as bandas do usuário" },
-          { "src": "/images/projects/BHelper_Escalas.png", "alt": "Visualizador de escalas no braço do instrumento do BHelper, com campo harmônico detalhado" },
-          { "src": "/images/projects/BHelper_clicleof5s.png", "alt": "Ferramenta de ciclo de quintas do BHelper com sugestões de progressão de acordes" },
-          { "src": "/images/projects/BHelper_afinador.png", "alt": "Afinador de instrumentos em tempo real do BHelper" }
+          { "src": "/images/projects/BHelper_Escalas.png", "alt": "Mapa do BHelper com todas as notas de uma escala no braço, coloridas pela função harmônica" },
+          { "src": "/images/projects/BHelper_diagramas.png", "alt": "Diagramas de harmonia do BHelper com um ciclo de quintas interativo" },
+          { "src": "/images/projects/BHelper_metronomo.png", "alt": "Metrônomo do BHelper com controles de andamento, compasso e volume" },
+          { "src": "/images/projects/BHelper_afinador.png", "alt": "Afinador de instrumentos em tempo real do BHelper" },
+          { "src": "/images/projects/BHelper_mainPage.png", "alt": "Dashboard do BHelper listando as bandas do usuário" }
         ],
         "title": "BHelper — App de Gestão de Bandas",
         "description": "Um app para bandas: setlists, as músicas que cada integrante precisa estudar, planos de ensaio e ferramentas musicais, tudo em um só lugar. Cada banda tem seu próprio espaço privado.",
         "story": {
           "problem": "Toco em várias bandas, e nossas setlists, as músicas que precisávamos estudar e os planos de ensaio ficavam espalhados entre conversas, anotações e planilhas. Nada reunia tudo isso para a banda inteira.",
-          "solution": "O BHelper dá a cada banda um espaço privado com quadros de tarefas, setlists compartilhadas e uma biblioteca de músicas. Ao adicionar uma música, ele preenche sozinho o andamento, o tom e a letra. Também tem afinador, mapa de escalas e uma página pública para cada banda.",
-          "result": "Está no ar e é usado pelas minhas bandas e pelas bandas de amigos, e as novas funções nascem do retorno deles."
+          "solution": "O BHelper dá a cada banda um espaço privado com setlists compartilhadas, uma biblioteca de músicas e um quadro de progresso para os ensaios. Ao adicionar uma música, ele preenche sozinho o andamento, o tom e a letra. No show, o público escaneia um QR code e pede músicas. As ferramentas musicais (escalas, diagramas de harmonia, afinador e metrônomo) são gratuitas e não exigem conta.",
+          "result": "Está no ar e é usado pelas minhas bandas e pelas bandas de amigos, e as novas funções nascem do retorno deles. Ele também alimenta o conteúdo do site da banda."
         },
         "bullets": [
           "Um espaço privado para cada banda; cada integrante só vê as bandas de que faz parte",
-          "Setlists e quadros de tarefas compartilhados para os ensaios",
+          "Setlists compartilhadas e um quadro de progresso para os ensaios",
           "Adicione uma música e o andamento, o tom e a letra são preenchidos automaticamente",
+          "Modo ao vivo: o público escaneia um QR code na mesa e pede músicas durante o show",
           "Transforme uma setlist em playlist de streaming, conectando sua conta pelo celular com um QR code",
-          "Um afinador preciso que funciona no navegador usando o microfone",
-          "Um mapa de mais de 30 escalas no braço do instrumento e um ciclo de quintas com sugestões de acordes",
-          "Uma página pública para cada banda"
+          "Ferramentas musicais gratuitas, sem cadastro: afinador, metrônomo, mapa de mais de 30 escalas e quatro diagramas de harmonia",
+          "Alimenta o site de cada banda com a biografia, as fotos e os vídeos"
         ],
         "badges": ["No ar", "Usado por várias bandas", "Feito sozinho", "Conecta a 2 serviços de música"],
         "tech": [
@@ -216,7 +221,97 @@
           "Núcleo de teoria musical com testes — detecção de pitch e escalas/transposição isolados em módulos puros, com cerca de 390 linhas de testes em Vitest, desacoplados da camada Web Audio/DOM"
         ],
         "pills": ["Laravel 12", "PHP 8.2", "React 18", "Vite", "Laravel Sanctum", "MySQL", "Redis", "Docker", "GitHub Actions", "OAuth2 + PKCE", "Web Audio API", "Vitest"],
-        "link": { "label": "Acessar bhelper.bell.vps-kinghost.net", "href": "https://bhelper.bell.vps-kinghost.net/" }
+        "link": { "label": "Acessar bhelper.felipebell.com", "href": "https://bhelper.felipebell.com/" }
+      },
+      {
+        "variant": "simple",
+        "kind": "Site de agendamento",
+        "images": [
+          { "src": "/images/projects/Vies_agenda.png", "alt": "Calendário de agendamento do Vies Estúdio com duas salas, preço por hora e um período escolhido pronto para pagamento" },
+          { "src": "/images/projects/Vies_home.png", "alt": "Página inicial do Vies Estúdio apresentando o estúdio, os álbuns e o botão de agendar" },
+          { "src": "/images/projects/Vies_notificacoes.png", "alt": "Notificações do Vies Estúdio de novo agendamento, pagamento confirmado e agendamento recebido" }
+        ],
+        "title": "Vies Estúdio — Agendamento de Estúdio de Gravação",
+        "description": "Um site para um estúdio de gravação em que as bandas escolhem a sala e os horários num calendário e pagam online, enquanto o estúdio gerencia todos os agendamentos em uma única tela.",
+        "story": {
+          "problem": "Um estúdio de gravação com duas salas precisava que as bandas reservassem horário sozinhas, sem troca de mensagens e sem duas bandas caírem na mesma sala no mesmo horário.",
+          "solution": "Construí um site que apresenta o estúdio e os álbuns gravados lá, mais um fluxo de agendamento numa única página: entrar, escolher a sala e períodos de 30 minutos no calendário, adicionar extras como pratos de bateria e pagar. Cada horário fica reservado por 30 minutos enquanto o pagamento acontece, e o estúdio vê e edita todos os agendamentos num painel administrativo.",
+          "result": "Está no ar, com contas de demonstração que qualquer pessoa pode testar. Por enquanto o pagamento passa por um simulador, enquanto o meio de pagamento real é conectado."
+        },
+        "bullets": [
+          "Reserve um ou mais períodos de 30 minutos em qualquer uma das duas salas, pelo calendário ou por uma lista",
+          "O preço é calculado automaticamente, incluindo adicionais como pratos de bateria",
+          "O horário fica reservado por 30 minutos enquanto você paga e é liberado se o pagamento não chegar",
+          "Duas bandas nunca conseguem reservar a mesma sala no mesmo horário",
+          "Notificações no app e no celular quando um agendamento é feito, pago ou expira",
+          "Um painel administrativo para filtrar e editar todos os agendamentos e publicar álbuns com fotos e vídeos do YouTube"
+        ],
+        "badges": ["No ar", "Contas de demonstração", "Feito sozinho"],
+        "tech": [
+          "Backend Laravel 12 só de API e SPA em React 18 com tokens bearer do Sanctum, com checagem de papel espelhada nos dois lados (middleware de rota e um wrapper ProtectedRoute)",
+          "Preços e conflitos de sala são validados no servidor sob um cache lock, então dois checkouts simultâneos não conseguem pegar a mesma sala e o mesmo período",
+          "Máquina de estados do agendamento (aguardando pagamento → confirmado / expirado / cancelado) com janela de pagamento de 30 minutos e um único ponto de entrada approvePayment(), para que o webhook de pagamento real substitua o simulador sem mexer no resto",
+          "Web Push (VAPID) disparado por um observer do model a cada nova notificação, mais um polling no app a cada 15 segundos",
+          "Fotos reduzidas para 512px no navegador antes do upload, guardadas em disco privado com nomes UUID e servidas por um endpoint de mídia",
+          "Design tokens gerados a partir do DESIGN.md (formato design.md do Google) com validação de contraste WCAG",
+          "Deploy via GitHub Actions para Docker no VPS, com health checks no título da página e no endpoint de login"
+        ],
+        "pills": ["Laravel 12", "PHP 8.4", "React 18", "Vite", "Laravel Sanctum", "MySQL 8.4", "Web Push (VAPID)", "SCSS", "Docker", "GitHub Actions"],
+        "link": { "label": "Testar a demo online", "href": "https://vies.felipebell.com/" }
+      },
+      {
+        "variant": "simple",
+        "kind": "Site de banda",
+        "images": [
+          { "src": "/images/projects/Animais_hero.png", "alt": "Topo do site da Animais de Grande Porte com a foto da banda em camadas sobre o logo" },
+          { "src": "/images/projects/Animais_eventos.png", "alt": "Lista de próximos shows da Animais de Grande Porte" }
+        ],
+        "title": "Animais de Grande Porte — Site da Banda",
+        "description": "O site de uma banda de rock, com um topo de fotos em camadas que se movem com o mouse. A biografia, as fotos e os vídeos vêm do BHelper, então a banda atualiza o site sem mexer em código.",
+        "story": {
+          "problem": "A banda precisava de um site, mas ninguém deveria ter que editar código para mudar a biografia ou colocar as fotos do último show.",
+          "solution": "Construí um site de uma página e liguei ao BHelper, o app que a banda já usa. A biografia, os álbuns de fotos e os vídeos são editados lá e aparecem no site automaticamente.",
+          "result": "O site está no ar e se atualiza a partir do app da banda. A lista de shows, o formulário de contato e a newsletter são as próximas partes a conectar."
+        },
+        "bullets": [
+          "Um topo em que a foto da banda e o logo se movem em camadas conforme o mouse ou o toque na tela",
+          "Biografia, álbuns de fotos e vídeos carregados da conta da banda no BHelper",
+          "Álbuns abrem numa galeria com visualizador de fotos em tela cheia e vídeos que tocam ali mesmo",
+          "Próximos shows, formulário para contratar a banda e cadastro na newsletter"
+        ],
+        "badges": ["No ar", "Conteúdo do BHelper", "Feito sozinho"],
+        "tech": [
+          "SPA em React 19 + Vite; um context provider busca em paralelo os endpoints públicos de conteúdo e álbuns do BHelper, cada um com seu próprio estado de carregamento e erro e um fallback",
+          "O BHelper libera CORS por banda a partir do endereço de site cadastrado da banda, em vez de uma allowlist fixa",
+          "Parallax no topo por mouse e toque com refs de DOM e requestAnimationFrame, com profundidade, direção e zoom por camada",
+          "Mídia exibida como imagem ou vídeo pelo campo type da API, nunca deduzida pela URL",
+          "Deploy via GitHub Actions que confere o SHA do commit implantado e roda um health check HTTPS"
+        ],
+        "pills": ["React 19", "Vite", "SCSS", "Bootstrap", "REST API", "Nginx", "GitHub Actions"],
+        "link": { "label": "Acessar animais.felipebell.com", "href": "https://animais.felipebell.com/" }
+      },
+      {
+        "variant": "simple",
+        "kind": "Site institucional",
+        "images": [
+          { "src": "/images/projects/SMC_home.png", "alt": "Página de lançamento dos Supermercados Cubatão com a promoção atual e as marcas do grupo" }
+        ],
+        "title": "Supermercados Cubatão — Site",
+        "description": "O site de uma rede de supermercados do grupo Rede Zeferino. Está no ar como página de lançamento, com a promoção do momento e links para o site e a página de vagas do grupo, enquanto o site completo é construído sobre a mesma base.",
+        "bullets": [
+          "Uma página de lançamento com a promoção atual, as marcas do grupo e links para o site e a página de vagas da Rede Zeferino",
+          "Um tema WordPress sob medida, com a mesma estrutura do site da Rede Zeferino",
+          "Uma versão de teste que se atualiza a cada mudança e uma versão no ar publicada na hospedagem da empresa"
+        ],
+        "badges": ["No ar", "WordPress", "Feito sozinho"],
+        "tech": [
+          "Tema WordPress próprio, sem page builder; os módulos em source/*.php são carregados em ordem alfabética, mesma convenção do tema da Rede Zeferino",
+          "WordPress + WP-CLI em Docker no ambiente local e de teste, com um script de instalação inicial idempotente (pt_BR, fuso horário, links permanentes, ativação do tema, página inicial)",
+          "Dois pipelines: um push em develop publica o ambiente de teste no VPS com Docker; um push na main envia só o tema para a hospedagem de produção por FTP",
+          "SCSS compilado e versionado, porque a hospedagem de produção não roda build"
+        ],
+        "pills": ["WordPress", "PHP", "SCSS", "Docker", "WP-CLI", "GitHub Actions", "FTP deploy"],
+        "link": { "label": "Acessar supermercadoscubatao.com.br", "href": "https://supermercadoscubatao.com.br/" }
       },
       {
         "variant": "simple",
@@ -345,6 +440,33 @@
         ],
         "pills": ["PHP", "OOP", "MVC", "Docker", "Docker Compose", "Node.js", "Sass"],
         "link": { "href": "https://github.com/Felipebellm" }
+      },
+      {
+        "variant": "compact",
+        "kind": "Sistema empresarial",
+        "title": "EPIFACE — Entrega de EPIs com Assinatura Facial",
+        "inlineBadge": "Projeto para cliente · Em desenvolvimento",
+        "description": "Um sistema para substituir a ficha de papel que o funcionário assina ao retirar EPIs, como luvas, botas e máscaras. O funcionário escolhe os itens num tablet e confirma com o rosto. O sistema verifica se cada item já pode ser trocado, segura pedidos antecipados para o supervisor liberar e registra quem entregou o quê e quando.",
+        "tech": [
+          "API em Laravel 11 com PostgreSQL e dois apps React: um painel administrativo com login e uma PWA para tablet em modo paisagem, sem login",
+          "Máquina de estados do pedido (aguardando assinatura → em validação → retido ou pronto → entregue) que reserva estoque na validação e dá baixa na entrega",
+          "Reconhecimento facial projetado em torno de um CompreFace auto-hospedado, acessível só pelo backend, com limiar e limite de tentativas em configuração, nunca fixos no código",
+          "Toda tentativa de verificação facial é gravada, inclusive as falhas, e um índice único parcial no Postgres garante no máximo uma assinatura verificada por pedido"
+        ],
+        "pills": ["Laravel 11", "PostgreSQL", "React 18", "PWA", "CompreFace", "Docker", "GitHub Actions"]
+      },
+      {
+        "variant": "compact",
+        "kind": "Ferramenta de desenvolvimento",
+        "title": "Prompt Booster — Extensão para VS Code",
+        "inlineBadge": "Feito para o meu fluxo de trabalho",
+        "description": "Uma pequena extensão para o Visual Studio Code, o editor de código. Ela abre uma caixa maior e mais confortável para escrever instruções longas para o Claude Code, um assistente de programação com IA, e envia o texto para o chat dele com uma tecla.",
+        "tech": [
+          "Extensão em TypeScript com um compositor em webview, no atalho Ctrl+Alt+B quando o painel do Claude Code está ativo",
+          "O Claude Code não expõe comando para enviar texto ao chat, então a extensão foca o campo, cola pela área de transferência e simula o Enter com SendKeys do PowerShell, depois restaura a área de transferência do usuário",
+          "Detecta sessões Remote-SSH e WSL, onde teclas simuladas não chegam à janela local, e passa a usar só a área de transferência"
+        ],
+        "pills": ["TypeScript", "VS Code API", "Webview", "PowerShell"]
       },
       {
         "variant": "compact",
