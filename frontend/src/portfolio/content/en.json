@@ -107,11 +107,11 @@
         "diagram": "rbac",
         "kind": "Company website",
         "images": [
-          { "src": "/images/projects/Rede_zeferino_sec1.png", "alt": "Rede Zeferino homepage hero banner and company history section" },
-          { "src": "/images/projects/Rede_zeferino_sec2.png", "alt": "Rede Zeferino store units section with per-brand store listings" },
-          { "src": "/images/projects/Rede_zeferino_sec3.png", "alt": "Rede Zeferino supplier and customer contact form" },
-          { "src": "/images/projects/Rede_zeferino_Vagas_sec1.png", "alt": "Rede Zeferino careers page listing open store positions" },
-          { "src": "/images/projects/Rede_zeferino_Vagas_sec2.png", "alt": "Rede Zeferino careers page with job pagination and résumé submission form" }
+          { "src": "/images/projects/Rede_zeferino_sec1.png", "alt": "Rede Zeferino homepage with the main banner" },
+          { "src": "/images/projects/Rede_zeferino_sec2.png", "alt": "Rede Zeferino company history with a timeline of store openings" },
+          { "src": "/images/projects/Rede_zeferino_sec3.png", "alt": "Rede Zeferino store units section with stores listed by brand" },
+          { "src": "/images/projects/Rede_zeferino_Vagas_sec1.png", "alt": "Rede Zeferino careers page listing open store positions by city" },
+          { "src": "/images/projects/Rede_zeferino_Vagas_sec2.png", "alt": "Rede Zeferino careers page with the résumé submission form" }
         ],
         "barLabel": "★ Featured · Live",
         "title": "Rede Zeferino — Company Website & Careers Page",
@@ -193,7 +193,8 @@
           { "src": "/images/projects/BHelper_diagramas.png", "alt": "BHelper harmony diagrams with an interactive circle of fifths" },
           { "src": "/images/projects/BHelper_metronomo.png", "alt": "BHelper metronome with tempo, time signature and volume controls" },
           { "src": "/images/projects/BHelper_afinador.png", "alt": "BHelper real-time instrument tuner" },
-          { "src": "/images/projects/BHelper_mainPage.png", "alt": "BHelper dashboard listing the user's bands" }
+          { "src": "/images/projects/BHelper_bandas.png", "alt": "BHelper band list, with the active band and its website" },
+          { "src": "/images/projects/BHelper_setlist.png", "alt": "BHelper setlist page with the band's song catalog, rehearsal status and quick links" }
         ],
         "title": "BHelper — Band Management App",
         "description": "An app for bands: setlists, the songs each member needs to practice, rehearsal plans and music tools, all in one place. Each band gets its own private space.",

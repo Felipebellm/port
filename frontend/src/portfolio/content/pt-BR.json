@@ -107,11 +107,11 @@
         "diagram": "rbac",
         "kind": "Site institucional",
         "images": [
-          { "src": "/images/projects/Rede_zeferino_sec1.png", "alt": "Página inicial da Rede Zeferino com banner principal e seção de história da empresa" },
-          { "src": "/images/projects/Rede_zeferino_sec2.png", "alt": "Seção de unidades da Rede Zeferino com lojas listadas por bandeira" },
-          { "src": "/images/projects/Rede_zeferino_sec3.png", "alt": "Formulário de contato de fornecedores e clientes da Rede Zeferino" },
-          { "src": "/images/projects/Rede_zeferino_Vagas_sec1.png", "alt": "Página de vagas da Rede Zeferino listando posições abertas nas lojas" },
-          { "src": "/images/projects/Rede_zeferino_Vagas_sec2.png", "alt": "Página de vagas da Rede Zeferino com paginação e formulário de envio de currículo" }
+          { "src": "/images/projects/Rede_zeferino_sec1.png", "alt": "Página inicial da Rede Zeferino com o banner principal" },
+          { "src": "/images/projects/Rede_zeferino_sec2.png", "alt": "História da Rede Zeferino com linha do tempo das inaugurações" },
+          { "src": "/images/projects/Rede_zeferino_sec3.png", "alt": "Seção de unidades da Rede Zeferino com lojas listadas por bandeira" },
+          { "src": "/images/projects/Rede_zeferino_Vagas_sec1.png", "alt": "Página de vagas da Rede Zeferino listando posições abertas por cidade" },
+          { "src": "/images/projects/Rede_zeferino_Vagas_sec2.png", "alt": "Página de vagas da Rede Zeferino com o formulário de envio de currículo" }
         ],
         "barLabel": "★ Destaque · No ar",
         "title": "Rede Zeferino — Site Institucional & Página de Vagas",
@@ -193,7 +193,8 @@
           { "src": "/images/projects/BHelper_diagramas.png", "alt": "Diagramas de harmonia do BHelper com um ciclo de quintas interativo" },
           { "src": "/images/projects/BHelper_metronomo.png", "alt": "Metrônomo do BHelper com controles de andamento, compasso e volume" },
           { "src": "/images/projects/BHelper_afinador.png", "alt": "Afinador de instrumentos em tempo real do BHelper" },
-          { "src": "/images/projects/BHelper_mainPage.png", "alt": "Dashboard do BHelper listando as bandas do usuário" }
+          { "src": "/images/projects/BHelper_bandas.png", "alt": "Lista de bandas do BHelper, com a banda ativa e o site dela" },
+          { "src": "/images/projects/BHelper_setlist.png", "alt": "Página de setlist do BHelper com o catálogo de músicas da banda, status de ensaio e links rápidos" }
         ],
         "title": "BHelper — App de Gestão de Bandas",
         "description": "Um app para bandas: setlists, as músicas que cada integrante precisa estudar, planos de ensaio e ferramentas musicais, tudo em um só lugar. Cada banda tem seu próprio espaço privado.",
