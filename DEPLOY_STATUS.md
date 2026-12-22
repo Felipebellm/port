@@ -1,16 +1,15 @@
 # Deploy pipeline status (for picking this up on another machine)
 
-> **Update (July 2026)**: custom domain `felipebell.com` purchased at KingHost.
-> New nginx site file: `nginx-felipebell.com.conf` (serves felipebell.com +
-> www; old subdomain becomes a 301 redirect). Production health check in
-> `deploy-production.yml` now targets https://felipebell.com/ — don't push
-> that change until DNS + certbot for the new domain are live on the VPS.
+> **Update (December 2026)**: the portfolio is served at https://felipebell.com/
+> (nginx site file: `nginx-felipebell.com.conf`, felipebell.com + www). The old
+> subdomain only 301-redirects there. `deploy-production.yml` health-checks
+> https://felipebell.com/.
 
 No secrets/keys/passwords are in this file — only what's already public in the repo or generic facts.
 
 ## What's live right now
 
-- **Production is deployed and working**: https://port.bell.vps-kinghost.net/
+- **Production is deployed and working**: https://felipebell.com/
 - Pattern: **no Docker for this project** (it's static-only) — nginx serves
   `frontend/dist` directly. GitHub Actions just SSHes into the VPS and runs
   a deploy script already checked out there; nothing is built in CI.
@@ -19,29 +18,21 @@ No secrets/keys/passwords are in this file — only what's already public in the
 - GitHub Secrets already set on this repo: `VPS_HOST`, `VPS_USER`,
   `VPS_SSH_KEY` (optionally `VPS_PORT`). Nothing more to add for production.
 - On the VPS: repo cloned at `/var/www/port`, nginx site config placed +
-  enabled, certbot cert issued for `port.bell.vps-kinghost.net`.
+  enabled, certbot certs issued for `felipebell.com` + `www.felipebell.com`.
 
-## Not done yet — staging
+## No staging
 
-Staging (`develop` branch → `port-staging.bell.vps-kinghost.net`) was scaffolded
-in code but never actually bootstrapped:
-
-- [ ] Create and push a `develop` branch (nothing exists there yet — only `main`)
-- [ ] On the VPS: `git clone -b develop git@github.com:Felipebellm/port.git /var/www/port-staging`
-      and `chmod +x /var/www/port-staging/scripts/*.sh`
-- [ ] Copy `nginx-staging.conf` to `/etc/nginx/sites-available/port-staging.bell.vps-kinghost.net`,
-      symlink into `sites-enabled`, `nginx -t && systemctl reload nginx`
-- [ ] `certbot --nginx -d port-staging.bell.vps-kinghost.net`
-- [ ] Run `bash /var/www/port-staging/scripts/deploy-staging.sh` once manually
-- [ ] Push to `develop` and confirm `.github/workflows/deploy-staging.yml` succeeds
-
-(Secrets are already shared between both workflows, so nothing new needed there.)
+There is no staging environment: a push to `main` deploys straight to
+production, and development happens locally (`docker compose up --build`).
+The staging scaffolding that was never bootstrapped (workflow, script, nginx
+file) was removed in December 2026.
 
 ## Repo files relevant to this pipeline
 
-- `.github/workflows/deploy-production.yml`, `deploy-staging.yml`
-- `scripts/deploy-production.sh`, `deploy-staging.sh`
-- `nginx-production.conf`, `nginx-staging.conf`
+- `.github/workflows/deploy-production.yml`
+- `scripts/deploy-production.sh`
+- `nginx-felipebell.com.conf` (live site); `nginx-production.conf` is the
+  original file for the old subdomain, kept as history
 - `.claude/skills/vps-docker-deploy/` — the reusable skill, revised based on
   what actually broke/worked during this rollout (see its SKILL.md for the
   full recipe: git-pull deploy, no registry, static-vs-backend branch, etc.)
